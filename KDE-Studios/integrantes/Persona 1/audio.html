@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dale vida a tu audio | Keny López</title>
+<meta name="theme-color" content="#0b0820">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles3.css">
+<script src="script3.js" defer></script>
+</head>
+<body class="personal">
+
+<svg class="kp-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="kp-grad-hex" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset=".5" stop-color="#6d5dfc"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="kp-grad-play" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5ff4ff"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <symbol id="kp-hex" viewBox="0 0 100 100">
+      <path d="M50 6 88 28v44L50 94 12 72V28Z" fill="url(#kp-grad-hex)" stroke="url(#kp-grad-hex)" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M50 6 88 28 50 50Z" fill="#ffffff" opacity=".18"/>
+      <path d="M50 26 71 38v24L50 74 29 62V38Z" fill="#1a0f4a" stroke="#1a0f4a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M44 39v22l18-11Z" fill="url(#kp-grad-play)" stroke="url(#kp-grad-play)" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="kp-header kp-con-fondo">
+  <div class="kp-barra">
+    <a class="kp-logo" href="../../index.html" aria-label="KDE Studios, volver al equipo">
+      <svg class="kp-logo-icono" aria-hidden="true"><use href="#kp-hex"/></svg>
+      <span>KDE <b>Studios</b></span>
+    </a>
+    <nav class="kp-nav kp-nav-simple" aria-label="Principal">
+      <a href="index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        Mi página
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="av-pagina">
+  <div class="av-intro">
+    <p class="kp-etiqueta">Dale vida a tu audio</p>
+    <h1>Visualizador <span>8D</span></h1>
+    <p>Carga una canción MP3 y mira cómo cobra vida. Usa audífonos para sentir el sonido girando a tu alrededor.</p>
+  </div>
+
+  <section id="visualizador" class="av">
+
+    <div class="av-escenario">
+
+      <!-- Círculo principal -->
+      <div class="av-circulo" id="av-circulo">
+        <canvas id="av-lienzo" role="img" aria-label="Visualizador circular de la música"></canvas>
+        <p class="av-vacio" id="av-vacio">Carga una canción MP3 o arrástrala aquí</p>
+      </div>
+
+      <!-- Agudos, medios y graves -->
+      <aside class="av-bandas" aria-label="Frecuencias">
+        <h2>Frecuencias</h2>
+
+        <div class="av-banda" data-banda="agudos">
+          <div class="av-banda-cabecera">
+            <span class="av-banda-nombre">Agudos</span>
+            <span class="av-banda-rango">4 – 16 kHz</span>
+            <span class="av-banda-valor" id="v-agudos">0%</span>
+          </div>
+          <div class="av-barra"><span id="b-agudos"></span></div>
+          <canvas class="av-historia" id="h-agudos" aria-hidden="true"></canvas>
+        </div>
+
+        <div class="av-banda" data-banda="medios">
+          <div class="av-banda-cabecera">
+            <span class="av-banda-nombre">Medios</span>
+            <span class="av-banda-rango">250 Hz – 4 kHz</span>
+            <span class="av-banda-valor" id="v-medios">0%</span>
+          </div>
+          <div class="av-barra"><span id="b-medios"></span></div>
+          <canvas class="av-historia" id="h-medios" aria-hidden="true"></canvas>
+        </div>
+
+        <div class="av-banda" data-banda="graves">
+          <div class="av-banda-cabecera">
+            <span class="av-banda-nombre">Graves</span>
+            <span class="av-banda-rango">20 – 250 Hz</span>
+            <span class="av-banda-valor" id="v-graves">0%</span>
+          </div>
+          <div class="av-barra"><span id="b-graves"></span></div>
+          <canvas class="av-historia" id="h-graves" aria-hidden="true"></canvas>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Panel claro de controles -->
+    <div class="av-controles" role="group" aria-label="Controles del reproductor">
+
+      <div class="av-fila av-pista">
+        <label class="av-btn av-cargar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          Cargar MP3
+          <input type="file" id="av-archivo" class="av-oculto" accept=".mp3,audio/mpeg">
+        </label>
+        <div class="av-info">
+          <p class="av-titulo" id="av-titulo">Ninguna canción cargada</p>
+          <p class="av-estado" id="av-estado" aria-live="polite">Usa audífonos para sentir el efecto 8D</p>
+        </div>
+      </div>
+
+      <div class="av-fila av-tiempo">
+        <span id="av-actual">0:00</span>
+        <input type="range" id="av-progreso" min="0" max="1000" value="0" step="1" aria-label="Progreso de la canción" disabled>
+        <span id="av-total">0:00</span>
+      </div>
+
+      <div class="av-fila av-botones">
+        <button type="button" class="av-btn av-pausa" id="av-pausa" disabled>Reanudar</button>
+
+        <label class="av-deslizador">
+          <span>Volumen</span>
+          <input type="range" id="av-volumen" min="0" max="100" value="80">
+          <output id="av-vol-valor" for="av-volumen">80%</output>
+        </label>
+
+        <button type="button" class="av-btn av-8d" id="av-8d" aria-pressed="true">Sonido 8D</button>
+
+        <label class="av-deslizador">
+          <span>Giro 8D</span>
+          <input type="range" id="av-giro" min="1" max="10" value="4">
+        </label>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer class="kp-footer kp-footer-simple">
+  <div class="kp-footer-final">
+    <p>© 2026 KDE Studios · Diseño Multimedia</p>
+    <p><a href="index.html">Volver a mi página</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

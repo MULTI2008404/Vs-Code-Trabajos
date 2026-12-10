@@ -3,113 +3,295 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0820">
 <title>Keny López | KDE Studios</title>
-<link rel="stylesheet" href="../../estilos.css">
 <link rel="stylesheet" href="styles.css">
 <script src="../../script.js" defer></script>
 <script src="script.js" defer></script>
+<script src="particulas.js" defer></script>
 </head>
 <body class="personal">
 
+<!-- Íconos reutilizables -->
+<svg class="kp-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="kp-grad-hex" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset=".5" stop-color="#6d5dfc"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="kp-grad-play" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5ff4ff"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <symbol id="kp-hex" viewBox="0 0 100 100">
+      <path d="M50 6 88 28v44L50 94 12 72V28Z" fill="url(#kp-grad-hex)" stroke="url(#kp-grad-hex)" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M50 6 88 28 50 50Z" fill="#ffffff" opacity=".18"/>
+      <path d="M50 26 71 38v24L50 74 29 62V38Z" fill="#1a0f4a" stroke="#1a0f4a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M44 39v22l18-11Z" fill="url(#kp-grad-play)" stroke="url(#kp-grad-play)" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
 
-<header id="inicio">
-  <a class="logo" href="../../index.html"><span class="logo-marca" aria-hidden="true"></span>KDE Studios</a>
-  <nav aria-label="Principal">
-    <a href="#identidad">Quién soy</a>
-    <a href="#trabajos">Trabajos</a>
-    <a href="#multimedia">Multimedia</a>
-    <a href="#laboratorio">Laboratorio</a>
-    <a href="#contacto">Contacto</a>
-    <a href="../../index.html">Volver al equipo</a>
-  </nav>
-  <h1>Keny López</h1>
-  <p class="lead">Ilustración digital</p>
+<a class="kp-saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- ============ ENCABEZADO ============ -->
+<header class="kp-header" id="kp-header">
+  <div class="kp-barra">
+    <a class="kp-logo" href="../../index.html" aria-label="KDE Studios, volver al equipo">
+      <svg class="kp-logo-icono" aria-hidden="true"><use href="#kp-hex"/></svg>
+      <span>KDE <b>Studios</b></span>
+    </a>
+
+    <button type="button" class="kp-menu-btn" id="kp-menu-btn" aria-expanded="false" aria-controls="kp-nav" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="kp-nav" id="kp-nav" aria-label="Principal">
+      <a href="#identidad">Quién soy</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#multimedia">Multimedia</a>
+      <a href="#herramientas">Herramientas</a>
+      <a href="#pasion">Pasión</a>
+      <a href="#contacto">Contacto</a>
+      <a href="../../index.html" class="kp-nav-equipo">Volver al equipo</a>
+    </nav>
+  </div>
 </header>
 
-<main>
+<!-- ============ PORTADA ============ -->
+<section class="kp-hero" id="inicio">
+  <div class="kp-rayos" aria-hidden="true"><span></span><span></span><span></span></div>
 
-  
-  <section id="identidad">
-    <h2>Quién soy</h2>
-    <figure class="avatar">
-      <img src="imagenes/Rectángulo.png" alt="">
+  <div class="kp-hero-contenido">
+    <div class="kp-hero-texto">
+      <p class="kp-antetitulo">KDE Studios</p>
+      <h1>Keny <span>López</span></h1>
+      <p class="lead">Ilustración digital</p>
+      <p class="kp-hero-desc">Exploro el arte y la tecnología para crear proyectos visuales con identidad y creatividad.</p>
+    </div>
+
+    <div class="kp-hero-arte" aria-hidden="true">
+      <span class="kp-anillo kp-anillo-1"></span>
+      <span class="kp-anillo kp-anillo-2"></span>
+      <span class="kp-anillo kp-anillo-3"></span>
+      <span class="kp-punto"></span>
+      <svg class="kp-hero-hex"><use href="#kp-hex"/></svg>
+    </div>
+
+    <div class="kp-hero-botones">
+      <a class="kp-btn kp-btn-lleno" href="#trabajos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5Z"/></svg>
+        Ver trabajos
+      </a>
+      <a class="kp-btn kp-btn-borde" href="#contacto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        Contacto
+      </a>
+    </div>
+  </div>
+
+  <a class="kp-scroll" href="#identidad" aria-label="Bajar a la siguiente sección">
+    <svg viewBox="0 0 24 40" aria-hidden="true"><rect x="2" y="2" width="20" height="30" rx="10"/><path d="M12 9v6"/><path d="m6 34 6 4 6-4"/></svg>
+  </a>
+
+  <svg class="kp-onda" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="kp-grad-onda" x1="0" x2="1">
+        <stop offset="0" stop-color="#7c4dff" stop-opacity=".2"/>
+        <stop offset=".5" stop-color="#a78bfa"/>
+        <stop offset="1" stop-color="#7c4dff" stop-opacity=".2"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 40C260 110 520 120 760 96S1200 20 1440 6V120H0Z" fill="#120d33"/>
+    <path d="M0 40C260 110 520 120 760 96S1200 20 1440 6" fill="none" stroke="url(#kp-grad-onda)" stroke-width="2"/>
+  </svg>
+</section>
+
+<main id="contenido">
+
+  <!-- ============ ÁREAS ============ -->
+  <section class="kp-areas" aria-label="Áreas de trabajo">
+    <article class="kp-area">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+      <div><h3>Ilustración</h3><p>Arte digital y conceptual</p></div>
+    </article>
+    <article class="kp-area">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h4M8 9v4"/><circle cx="15" cy="12" r=".6"/><circle cx="18" cy="10" r=".6"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6L2 15.4A3 3 0 0 0 5 19c1 0 2-.5 2.6-1.4L9 16h6l1.4 1.6A3.2 3.2 0 0 0 19 19a3 3 0 0 0 3-3.6l-.7-6.8A4 4 0 0 0 17.3 5Z"/></svg>
+      <div><h3>Videojuegos</h3><p>Diseño visual y assets</p></div>
+    </article>
+    <article class="kp-area">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg>
+      <div><h3>Animación 3D</h3><p>Modelado y animación</p></div>
+    </article>
+    <article class="kp-area">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5Z"/></svg>
+      <div><h3>Multimedia</h3><p>Proyectos audiovisuales</p></div>
+    </article>
+  </section>
+
+  <!-- ============ SOBRE MÍ ============ -->
+  <section id="identidad" class="kp-sobre">
+    <figure class="kp-avatar avatar">
+      <img src="imagenes/Rectángulo.png" alt="Retrato de Keny López">
       <figcaption>Keny López</figcaption>
     </figure>
-    <p>Con conocimiento amplio de herramientas de ilustración digital y uso de vectores, actualmente aprendiendo programación aplicada a la multimedia</p>
-    <p></p>
+
+    <div class="kp-sobre-texto">
+      <p class="kp-etiqueta">Quién soy</p>
+      <h2>Sobre mí</h2>
+      <p>Soy Keny López, estudiante de Diseño Multimedia. Me especializo en la ilustración digital y la creación de proyectos visuales que combinan creatividad, narrativa y tecnología.</p>
+      <p>Tengo amplio conocimiento de herramientas de ilustración digital y uso de vectores, y actualmente estoy aprendiendo programación aplicada a la multimedia.</p>
+    </div>
+
+    <div class="kp-herramientas" id="herramientas">
+      <h3>Herramientas</h3>
+      <ul>
+        <li style="--c:#31a8ff">Photoshop</li>
+        <li style="--c:#ff9a00">Illustrator</li>
+        <li style="--c:#9999ff">After Effects</li>
+        <li style="--c:#7c4dff">Animate</li>
+        <li style="--c:#ff7a1a">Blender</li>
+        <li style="--c:#5b8cff">Cinema 4D</li>
+        <li style="--c:#e9e6ff">Unity</li>
+        <li style="--c:#22d3ee">HTML · CSS · JS</li>
+      </ul>
+    </div>
   </section>
 
-  
-  <section id="trabajos">
-    <h2>Mis trabajos</h2>
-    <div class="rejilla">
-      <article>
+  <!-- ============ TRABAJOS ============ -->
+  <section id="trabajos" class="kp-seccion">
+    <div class="kp-titulo-seccion">
+      <p class="kp-etiqueta">Portafolio</p>
+      <h2>Mis trabajos</h2>
+    </div>
+    <div class="kp-trabajos rejilla">
+      <article class="kp-trabajo">
         <figure>
-          <img src="imagenes/Lobo aullando bajo la luna púrpura.png" alt="">
+          <img src="imagenes/Lobo aullando bajo la luna púrpura.png" alt="Ilustración de un lobo aullando bajo una luna púrpura" loading="lazy">
           <figcaption>Lobo Nocturno</figcaption>
         </figure>
-        <h3>Lobo de Montaña (Ilustración 2D)</h3>
-        <p>Uso de colores obscuros</p>
-        <p><strong>Herramienta:</strong> Ilustrator</p>
+        <div class="kp-trabajo-info">
+          <h3>Lobo de Montaña <small>Ilustración 2D</small></h3>
+          <p>Uso de colores oscuros.</p>
+          <p class="kp-chip-herramienta">Illustrator</p>
+        </div>
       </article>
-      <article>
+      <article class="kp-trabajo">
         <figure>
-          <img src="imagenes/Controlador vectorial en Illustrator Español.png" alt="">
+          <img src="imagenes/Controlador vectorial en Illustrator Español.png" alt="Ilustración vectorial de un control de videojuegos" loading="lazy">
           <figcaption>Tu mundo en un control</figcaption>
         </figure>
-        <h3>Control de PS5 (Ilustración 2D)</h3>
-        <p>Uso de colores claros</p>
-        <p><strong>Herramienta:</strong> Ilustrator</p>
+        <div class="kp-trabajo-info">
+          <h3>Control de PS5 <small>Ilustración 2D</small></h3>
+          <p>Uso de colores claros.</p>
+          <p class="kp-chip-herramienta">Illustrator</p>
+        </div>
       </article>
     </div>
   </section>
 
-  
-  <section id="multimedia">
-    <h2>Experiencia multimedia</h2>
-    <h3>Audio</h3>
-    <audio controls preload="metadata">
-      <source src="audio/01_Ilustracion_Digital_Suave.m4a" type="audio/mp4">
-      Tu navegador no admite audio HTML5.
-    </audio>
-    <h3>Video</h3>
-    <video controls preload="metadata" playsinline>
-      <source src="videos/Master.mp4" type="video/mp4">
-      Tu navegador no admite video HTML5.
-    </video>
-    <p></p>
-  </section>
-
-
-  <section id="laboratorio">
-    <h2>Mi laboratorio generativo</h2>
-    <div class="lab">
-      <div class="lab-lienzo">
-        <canvas id="lab-lienzo" width="1436" height="882" role="img" aria-label="Composición geométrica Órbita digital"></canvas>
-      </div>
-
-      <div class="lab-info">
-        <h3>Órbita digital</h3>
-        <p>Explora composiciones geométricas inspiradas en el movimiento de los cuerpos del universo, combinando figuras, órbitas y color.</p>
-      </div>
-
-      <div class="lab-controles" role="group" aria-label="Controles de la composición">
-        <button type="button" class="lab-btn lab-fria" data-paleta="fria" data-icono="paleta" aria-pressed="true">Paleta fría</button>
-        <button type="button" class="lab-btn lab-calida" data-paleta="calida" data-icono="paleta" aria-pressed="false">Paleta cálida</button>
-        <button type="button" class="lab-btn lab-generar" id="lab-generar" data-icono="mezclar">Generar composición</button>
-        <button type="button" class="lab-btn lab-guardar" id="lab-guardar" data-icono="descNG<argar">Guardar P/button>
-        
-      </div>
+  <!-- ============ MULTIMEDIA ============ -->
+  <section id="multimedia" class="kp-seccion">
+    <div class="kp-titulo-seccion">
+      <p class="kp-etiqueta">Audio y video</p>
+      <h2>Experiencia multimedia</h2>
+    </div>
+    <div class="kp-multimedia">
+      <article class="kp-tarjeta kp-media-audio">
+        <h3>Audio</h3>
+        <p>Ilustración digital suave</p>
+        <audio controls preload="metadata">
+          <source src="audio/01_Ilustracion_Digital_Suave.m4a" type="audio/mp4">
+          Tu navegador no admite audio HTML5.
+        </audio>
+      </article>
+      <article class="kp-tarjeta kp-media-video">
+        <h3>Video</h3>
+        <video controls preload="metadata" playsinline>
+          <source src="videos/Master.mp4" type="video/mp4">
+          Tu navegador no admite video HTML5.
+        </video>
+      </article>
     </div>
   </section>
 
- 
-  <section id="contacto">
-    <h2>Contacto</h2>
-    <form action="#" method="get">
+  <!-- ============ PASIÓN ============ -->
+  <section id="pasion" class="kp-seccion">
+    <div class="kp-titulo-seccion">
+      <p class="kp-etiqueta">Pasión</p>
+      <h2>Lo que me mueve</h2>
+    </div>
+
+    <div id="laboratorio">
+      <h3 class="kp-subtitulo">Mi laboratorio generativo</h3>
+      <div class="lab">
+        <div class="lab-lienzo">
+          <canvas id="lab-lienzo" width="1436" height="882" role="img" aria-label="Composición geométrica Órbita digital"></canvas>
+        </div>
+
+        <div class="lab-info">
+          <h3>Órbita digital</h3>
+          <p>Explora composiciones geométricas inspiradas en el movimiento de los cuerpos del universo, combinando figuras, órbitas y color.</p>
+        </div>
+
+        <div class="lab-controles" role="group" aria-label="Controles de la composición">
+          <button type="button" class="lab-btn lab-fria" data-paleta="fria" data-icono="paleta" aria-pressed="true">Paleta fría</button>
+          <button type="button" class="lab-btn lab-calida" data-paleta="calida" data-icono="paleta" aria-pressed="false">Paleta cálida</button>
+          <button type="button" class="lab-btn lab-generar" id="lab-generar" data-icono="mezclar">Generar composición</button>
+          <button type="button" class="lab-btn lab-guardar" id="lab-guardar" data-icono="descargar">Guardar PNG</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="kp-experiencias">
+      <article id="juego" class="kp-tarjeta kp-experiencia">
+        <span class="kp-exp-icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 11h4M8 9v4"/><circle cx="15" cy="12" r=".6"/><circle cx="18" cy="10" r=".6"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6L2 15.4A3 3 0 0 0 5 19c1 0 2-.5 2.6-1.4L9 16h6l1.4 1.6A3.2 3.2 0 0 0 19 19a3 3 0 0 0 3-3.6l-.7-6.8A4 4 0 0 0 17.3 5Z"/></svg>
+        </span>
+        <div>
+          <p class="kp-etiqueta">Prueba mi juego</p>
+          <h3>Pixel Wilds</h3>
+          <p>Un juego 2D de supervivencia creado mientras aprendo programación aplicada a la multimedia. Explora, excava, construye y sobrevive.</p>
+          <p class="kp-nota">Se juega con teclado y ratón: ideal en computadora.</p>
+          <a class="kp-btn kp-btn-lleno" href="game.html" target="_blank" rel="noopener">Jugar ahora</a>
+        </div>
+      </article>
+
+      <article id="audio-vivo" class="kp-tarjeta kp-experiencia">
+        <span class="kp-exp-icono kp-exp-cian" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M2 12h2M6 8v8M10 4v16M14 7v10M18 10v4M22 12h-2"/></svg>
+        </span>
+        <div>
+          <p class="kp-etiqueta">Dale vida a tu audio</p>
+          <h3>Visualizador 8D</h3>
+          <p>Carga tu música y mira cómo cobra vida en un círculo que reacciona a los agudos, medios y graves, con sonido envolvente 8D.</p>
+          <p class="kp-nota">Funciona en computadora y en celular. Usa audífonos.</p>
+          <a class="kp-btn kp-btn-borde" href="audio.html" target="_blank" rel="noopener">Abrir experiencia</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ CONTACTO ============ -->
+  <section id="contacto" class="kp-seccion kp-contacto">
+    <div class="kp-contacto-info">
+      <p class="kp-etiqueta">Contacto</p>
+      <h2>¿Creamos algo juntos?</h2>
+      <p>Cuéntame tu idea de ilustración, edición de video, animación o sitio web.</p>
+      <ul class="kp-datos">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>contacto@kdestudios.com</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>+593 999 999 999</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Ecuador</li>
+      </ul>
+    </div>
+
+    <form class="kp-tarjeta kp-form" action="#" method="get">
       <p class="aviso">Formulario demostrativo: no guarda ni envía datos. Usa solo datos ficticios.</p>
-      <p><label for="nombre">Nombre</label><input type="text" id="nombre" name="nombre" required></p>
-      <p><label for="correo">Correo electrónico</label><input type="email" id="correo" name="correo" required></p>
+      <div class="kp-campos">
+        <p><label for="nombre">Nombre</label><input type="text" id="nombre" name="nombre" autocomplete="name" required></p>
+        <p><label for="correo">Correo electrónico</label><input type="email" id="correo" name="correo" autocomplete="email" required></p>
+      </div>
       <p><label for="tipo">Tipo de proyecto</label>
         <select id="tipo" name="tipo" required>
           <option value="">Elige una opción</option>
@@ -125,63 +307,46 @@
         <label><input type="radio" name="modalidad" value="mixta"> Mixta</label>
       </fieldset>
       <p><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="4" required></textarea></p>
-      <button type="submit">Enviar (demostración)</button>
+      <button type="submit" class="kp-btn kp-btn-lleno">Enviar (demostración)</button>
     </form>
   </section>
 
 </main>
 
-
-<footer>
-  
-  <p>KDE Studios · Diseño Multimedia</p>
-  <footer>
-  <h3>KDE Studios · Diseño Multimedia</h3>
-</footer>
-
-<footer class="footer">
-    <div class="footer-contenido">
-
-        <div class="footer-info">
-           
-            <p>Creatividad, innovación y diseño digital.</p>
-            
-        </div>
-
-        <div class="footer-redes">
-            <h3>Redes sociales</h3>
-
-            <div class="redes-iconos">
-                <a href="https://www.instagram.com/" target="_blank">
-                    <img src="imagenes/4077fdd734a78b8c663ebbc9b6e4df61-2706068513.png" alt="Instagram">
-                </a>
-
-                <a href="https://www.facebook.com/" target="_blank">
-                    <img src="imagenes/facebook-logo-facebook-logo-transparent-facebook-icon-transparent-free-free-png-1933208047.png" alt="Facebook">
-                </a>
-
-                <a href="https://www.tiktok.com/" target="_blank">
-                    <img src="imagenes/tiktok-logo-tikok-icon-transparent-tikok-app-logo-free-png-2249418505.png" alt="TikTok">
-                </a>
-            </div>
-        </div>
-
-        <div class="footer-contacto">
-            <h3>Contáctanos</h3>
-            <p>Teléfono: +593 999 999 999</p>
-            <p>Correo: contacto@kdestudios.com</p>
-            <p>Ubicación: Ecuador</p>
-        </div>
-
+<!-- ============ PIE DE PÁGINA ============ -->
+<footer class="kp-footer">
+  <svg class="kp-onda kp-onda-pie" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 50C300 0 620 0 900 30S1260 70 1440 40V80H0Z" fill="#0b0820"/>
+    <path d="M0 50C300 0 620 0 900 30S1260 70 1440 40" fill="none" stroke="url(#kp-grad-onda)" stroke-width="2"/>
+  </svg>
+  <div class="kp-footer-contenido">
+    <a class="kp-logo" href="../../index.html" aria-label="KDE Studios, volver al equipo">
+      <svg class="kp-logo-icono" aria-hidden="true"><use href="#kp-hex"/></svg>
+      <span>KDE <b>Studios</b></span>
+    </a>
+    <div class="kp-footer-autor">
+      <strong>Keny López</strong>
+      <span>Diseño Multimedia</span>
     </div>
-
-    <div class="footer-final">
-        <p>© 2026 KDE Studios · Diseño Multimedia</p>
-      
+    <div class="kp-redes" aria-label="Redes sociales">
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener">
+        <img src="imagenes/4077fdd734a78b8c663ebbc9b6e4df61-2706068513.png" alt="Instagram">
+      </a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener">
+        <img src="imagenes/facebook-logo-facebook-logo-transparent-facebook-icon-transparent-free-free-png-1933208047.png" alt="Facebook">
+      </a>
+      <a href="https://www.tiktok.com/" target="_blank" rel="noopener">
+        <img src="imagenes/tiktok-logo-tikok-icon-transparent-tikok-app-logo-free-png-2249418505.png" alt="TikTok">
+      </a>
     </div>
+  </div>
+  <div class="kp-footer-final">
+    <p>© 2026 KDE Studios · Diseño Multimedia · Creatividad, innovación y diseño digital.</p>
     <p><a href="../../index.html">Volver al equipo</a></p>
-
+  </div>
 </footer>
+
+<canvas id="logo-particulas" aria-hidden="true"></canvas>
 
 </body>
 </html>

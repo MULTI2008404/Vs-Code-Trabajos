@@ -1,0 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap');
+
+/* ---------- Contenedor general ---------- */
+.av {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-family: Montserrat, "Segoe UI", Arial, sans-serif;
+}
+
+.av-escenario {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* ---------- Círculo ---------- */
+.av-circulo {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  max-height: 78vh;
+  width: 100%;
+  margin: 0 auto;
+  border: 1px solid rgba(124, 77, 255, 0.35);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(63, 47, 200, 0.45), transparent 70%),
+    linear-gradient(135deg, #031038, #16379f 55%, #3f2fc8);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  transition: outline-color 0.2s;
+  outline: 3px dashed transparent;
+  outline-offset: -10px;
+}
+.av-circulo.arrastrando { outline-color: #27e1d6; }
+
+.av-circulo canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.av-vacio {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(13, 11, 30, 0.6);
+  color: #e9e6ff;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.av-vacio[hidden] { display: none; }
+
+/* ---------- Panel de frecuencias ---------- */
+.av-bandas {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid rgba(124, 77, 255, 0.35);
+  border-radius: 20px;
+  background: rgba(28, 22, 54, 0.72);
+}
+.av-bandas h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+}
+.av-bandas h2::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #7c4dff, #27e1d6);
+}
+
+.av-banda {
+  --color: #27e1d6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid rgba(180, 174, 214, 0.25);
+  border-radius: 14px;
+  background: rgba(13, 11, 30, 0.45);
+}
+.av-banda[data-banda="agudos"] { --color: #27e1d6; }
+.av-banda[data-banda="medios"] { --color: #a65cf2; }
+.av-banda[data-banda="graves"] { --color: #ff7a59; }
+
+.av-banda-cabecera {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.av-banda-nombre {
+  color: var(--color);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+.av-banda-rango {
+  color: #b4aed6;
+  font-size: 0.8rem;
+}
+.av-banda-valor {
+  margin-left: auto;
+  color: #fff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.av-barra {
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.av-barra span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 5px;
+  background: var(--color);
+  box-shadow: 0 0 12px var(--color);
+}
+
+.av-historia {
+  display: block;
+  width: 100%;
+  height: 70px;
+  flex: none;
+}
+
+/* ---------- Panel claro de controles ---------- */
+.av-controles {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 26px;
+  border-radius: 20px;
+  background: #f4f2ff;
+  color: #13162e;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.av-fila {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.av-info { min-width: 0; flex: 1; }
+.av-titulo {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.av-estado {
+  margin: 2px 0 0;
+  color: #5a5480;
+  font-size: 0.9rem;
+}
+
+.av-tiempo span {
+  min-width: 3.2em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.av-tiempo span:last-child { text-align: right; }
+.av-tiempo input { flex: 1; }
+
+/* Botones */
+.av-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  margin: 0;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.av-btn:hover:not(:disabled) { transform: translateY(-1px); }
+.av-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.av-btn svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.av-cargar {
+  background: linear-gradient(90deg, #5b2eea, #7c4dff);
+  color: #fff;
+}
+.av-pausa {
+  min-width: 150px;
+  background: #13162e;
+  color: #fff;
+}
+.av-8d {
+  border: 2px solid #7c4dff;
+  background: transparent;
+  color: #5b2eea;
+}
+.av-8d[aria-pressed="true"] {
+  background: linear-gradient(90deg, #27e1d6, #a9dcf6);
+  border-color: transparent;
+  color: #13162e;
+}
+
+/* Deslizadores */
+.av-deslizador {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+.av-deslizador output {
+  min-width: 3em;
+  font-variant-numeric: tabular-nums;
+}
+
+.av input[type="range"] {
+  accent-color: #7c4dff;
+  cursor: pointer;
+}
+.av input[type="range"]:disabled { cursor: not-allowed; }
+
+/* Accesibilidad */
+.av-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.av-btn:focus-visible,
+.av-cargar:focus-within,
+.av input[type="range"]:focus-visible {
+  outline: 3px solid #27e1d6;
+  outline-offset: 3px;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .av-escenario { grid-template-columns: 1fr; }
+  .av-vacio { white-space: normal; text-align: center; width: 80%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-btn { transition: none; }
+  .av-btn:hover:not(:disabled) { transform: none; }
+}
+/* =========================================================
+   Página del visualizador (usa el tema de styles.css)
+   ========================================================= */
+.av-pagina {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px 24px 80px;
+  background: transparent !important;
+}
+body.personal:has(.av-pagina) {
+  background:
+    radial-gradient(circle at 80% 0%, rgba(124, 77, 255, 0.28), transparent 45%),
+    radial-gradient(circle at 0% 30%, rgba(34, 211, 238, 0.1), transparent 40%),
+    #0b0820;
+}
+.av-intro { margin-bottom: 28px; }
+.av-intro h1 {
+  margin-top: 6px !important;
+  font: 800 clamp(2rem, 5.5vw, 3.6rem)/1.08 'Unbounded', 'Montserrat', sans-serif;
+  letter-spacing: -0.02em;
+}
+.av-intro h1 span {
+  background: linear-gradient(90deg, #5ff4ff, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.av-intro > p:last-child {
+  max-width: 60ch;
+  margin-top: 10px !important;
+  color: #b4aed6;
+  font-size: 1.05rem;
+}
+
+/* Menú simple: siempre visible, también en el celular */
+.kp-nav.kp-nav-simple a { display: inline-flex; align-items: center; gap: 8px; }
+.kp-nav.kp-nav-simple svg {
+  width: 18px; height: 18px;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.kp-footer.kp-footer-simple { padding: 10px 24px 28px; }
+.kp-footer-simple .kp-footer-final { margin-top: 0; }
+
+@media (max-width: 860px) {
+  .kp-nav.kp-nav-simple {
+    position: static;
+    flex-direction: row;
+    padding: 4px;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    background: rgba(18, 13, 51, 0.6);
+  }
+  .kp-nav.kp-nav-simple a { padding: 9px 14px; font-size: 0.9rem; }
+}
+
+/* Celular */
+@media (max-width: 600px) {
+  .av-pagina { padding: 22px 16px 60px; }
+  .av { gap: 18px; }
+  .av-escenario { gap: 18px; }
+  .av-circulo { border-radius: 16px; }
+  .av-bandas { padding: 16px; gap: 12px; }
+  .av-banda { padding: 12px; }
+  .av-historia { height: 54px; }
+  .av-controles { padding: 18px 16px; gap: 14px; }
+  .av-pista { gap: 12px; }
+  .av-cargar { width: 100%; }
+  .av-info { flex-basis: 100%; }
+  .av-tiempo { flex-wrap: nowrap; gap: 10px; }
+  .av-tiempo span { min-width: 2.8em; font-size: 0.9rem; }
+  .av-botones { gap: 12px; }
+  .av-botones .av-btn { flex: 1 1 calc(50% - 6px); padding: 0 12px; }
+  .av-deslizador { flex: 1 1 100%; }
+  .av-deslizador input { flex: 1; min-width: 0; }
+  .av input[type="range"] { height: 28px; }
+}

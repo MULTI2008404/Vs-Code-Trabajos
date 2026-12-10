@@ -1,3 +1,51 @@
+/* ---------- Encabezado, menú móvil y sección activa ---------- */
+(() => {
+  'use strict';
+  const header = document.getElementById('kp-header');
+  const boton = document.getElementById('kp-menu-btn');
+  const nav = document.getElementById('kp-nav');
+  if (!header || !boton || !nav) return;
+
+  // Fondo del encabezado al bajar
+  const alBajar = () => header.classList.toggle('kp-con-fondo', window.scrollY > 20);
+  alBajar();
+  window.addEventListener('scroll', alBajar, { passive: true });
+
+  // Menú hamburguesa
+  const abrir = si => {
+    nav.classList.toggle('abierto', si);
+    boton.setAttribute('aria-expanded', String(si));
+    boton.setAttribute('aria-label', si ? 'Cerrar menú' : 'Abrir menú');
+    if (si) header.classList.add('kp-con-fondo'); else alBajar();
+  };
+  boton.addEventListener('click', () => abrir(boton.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) abrir(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') abrir(false); });
+  document.addEventListener('click', e => { if (!header.contains(e.target)) abrir(false); });
+  matchMedia('(min-width: 861px)').addEventListener('change', () => abrir(false));
+
+  // Resalta la sección visible en el menú
+  const enlaces = [...nav.querySelectorAll('a[href^="#"]')];
+  const secciones = enlaces.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const marcar = id => enlaces.forEach(a => {
+    const activo = a.getAttribute('href') === '#' + id;
+    a.classList.toggle('activo', activo);
+    if (activo) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  });
+  if ('IntersectionObserver' in window) {
+    const visibles = new Map();
+    const obs = new IntersectionObserver(entradas => {
+      entradas.forEach(e => visibles.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
+      let mejor = null, max = 0;
+      secciones.forEach(s => { const v = visibles.get(s.id) || 0; if (v > max) { max = v; mejor = s.id; } });
+      if (mejor) marcar(mejor);
+      else if (window.scrollY < 200) marcar('identidad');
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: [0, 0.01, 0.25, 0.5, 1] });
+    secciones.forEach(s => obs.observe(s));
+  }
+  marcar('identidad');
+})();
+
 (() => {
   'use strict';
 

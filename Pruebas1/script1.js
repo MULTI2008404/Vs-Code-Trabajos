@@ -1,21 +1,27 @@
 /* ==========================================================================
-   Logo de partículas — recreación en canvas del video "Logo_particulas.mp4"
-   Duración original: 6 s. Fases:
-     0.0 – 1.5 s  nube de partículas tenues repartidas por toda la pantalla
-     1.5 – 4.3 s  las partículas se juntan en una nube central y luego
-                  se reparten sobre las alas hasta formar el logo
-     4.3 s en adelante  logo sólido y quieto (clic para repetir)
-   No necesita HTML propio: crea su <canvas> (o usa uno con id="logo-particulas").
+   Logo de partículas — fondo animado en bucle
+   Cada ciclo:
+     1. dispersas  · las partículas flotan sueltas por toda la pantalla
+     2. juntar     · se reúnen en una nube central y forman el logo (lento)
+     3. logo       · el logo se queda formado unos segundos
+     4. deshacer   · el logo se deforma y las partículas vuelven a dispersarse
+   …y se repite sin parar.
+   Usa un <canvas id="logo-particulas"> si existe; si no, lo crea.
    ========================================================================== */
 (() => {
   'use strict';
 
   /* ───────────── Ajustes ───────────── */
   const AJUSTES = {
-    cantidad: 0,              // número de partículas; 0 = automático según la pantalla
-    inicioConvergencia: 1.5,  // s en que empiezan a juntarse
-    finConvergencia: 4.3,     // s en que el logo queda formado
-    tamanoLogo: 0.765,        // ancho del logo como fracción del lado menor (igual que el video)
+    cantidad: 0,        // número de partículas; 0 = automático según la pantalla
+    arranque: 1,        // s del ciclo en que empieza (así no hay que esperar)
+    dispersas: 2.5,     // s flotando sueltas antes de juntarse
+    juntar: 7,          // s que tardan en formar el logo (antes 2.8 s)
+    logo: 4.5,          // s que el logo se queda formado
+    deshacer: 6,        // s que tarda el logo en deformarse y dispersarse
+    rellenoLogo: 0.45,  // opacidad del relleno sólido con el logo formado (0 = solo partículas)
+    tamanoLogo: 0.765,  // ancho del logo como fracción del lado menor de la pantalla
+    fps: 30,            // cuadros por segundo (30 ahorra batería en el celular)
     reiniciarConClic: true,
   };
 
@@ -41,14 +47,20 @@
     rutaLogo.closePath();
   }
 
+  /* Momentos del ciclo */
+  const T1 = AJUSTES.dispersas;            // empiezan a juntarse
+  const T2 = T1 + AJUSTES.juntar;          // logo formado
+  const T3 = T2 + AJUSTES.logo;            // empieza a deshacerse
+  const CICLO = T3 + AJUSTES.deshacer;     // vuelve a empezar
+
   /* ───────────── Estado ───────────── */
   let canvas, ctx, color = '#fdb500';
   let W = 0, H = 0, ref = 0, dpr = 1, escala = 1, ox = 0, oy = 0;
   let capa, capaCtx, img, d32, bw = 1, bh = 1, colorPx = 0; // búfer de píxeles de las partículas
   let N = 0, nPeq = 0;
-  let nx0, ny0, nbx, nby, lx, ly, retardo, fase, frec; // Float32Array por partícula
-  let t0 = 0, raf = 0, terminada = false;
-  const FINAL = 99; // "tiempo" que equivale al logo ya formado
+  let ax, ay, dx2, dy2, nbx, nby, lx, ly, retardo, fase, frec; // Float32Array por partícula
+  let t0 = 0, raf = 0, ultimoCuadro = 0, cicloActual = 0;
+  const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Puntos al azar dentro de la silueta: rasteriza el logo y elige celdas rellenas. */
   function celdasDelLogo() {
@@ -66,26 +78,39 @@
     return { celdas, mw, mh };
   }
 
+  function rellenarAlAzar(x, y) {
+    for (let i = 0; i < N; i++) { x[i] = Math.random(); y[i] = Math.random(); }
+  }
+
   function crearParticulas() {
     const { celdas, mw, mh } = celdasDelLogo();
-    N = AJUSTES.cantidad || Math.round(Math.min(55000, Math.max(20000, (W * H) / 22)));
+    N = AJUSTES.cantidad || Math.round(Math.min(30000, Math.max(9000, (W * H) / 40)));
     nPeq = Math.round(N * 0.7); // el resto se dibuja un poco más grande
-    nx0 = new Float32Array(N); ny0 = new Float32Array(N);
-    nbx = new Float32Array(N); nby = new Float32Array(N);
-    lx = new Float32Array(N);  ly = new Float32Array(N);
+    ax = new Float32Array(N); ay = new Float32Array(N);    // dónde empiezan (dispersas)
+    dx2 = new Float32Array(N); dy2 = new Float32Array(N);  // a dónde se van al deshacerse
+    nbx = new Float32Array(N); nby = new Float32Array(N);  // paso por la nube central
+    lx = new Float32Array(N); ly = new Float32Array(N);    // lugar dentro del logo
     retardo = new Float32Array(N); fase = new Float32Array(N); frec = new Float32Array(N);
+    rellenarAlAzar(ax, ay);
+    rellenarAlAzar(dx2, dy2);
     for (let i = 0; i < N; i++) {
-      nx0[i] = Math.random();               // inicio: cualquier punto de la pantalla
-      ny0[i] = Math.random();
-      nbx[i] = gauss() * 0.11;              // paso por la nube central (en unidades de pantalla)
+      nbx[i] = gauss() * 0.11;
       nby[i] = gauss() * 0.095;
       const c = celdas[(Math.random() * celdas.length) | 0];
-      lx[i] = (((c % mw) + Math.random()) / mw) * LOGO.w;   // destino dentro del logo
+      lx[i] = (((c % mw) + Math.random()) / mw) * LOGO.w;
       ly[i] = ((((c / mw) | 0) + Math.random()) / mh) * LOGO.h;
       retardo[i] = Math.random();
       fase[i] = Math.random() * TAU;
-      frec[i] = 3 + Math.random() * 6;
+      frec[i] = 1.5 + Math.random() * 3; // vibración más lenta que el original
     }
+  }
+
+  /* Al terminar un ciclo, el punto de llegada pasa a ser el nuevo punto de partida. */
+  function nuevoCiclo() {
+    let tx = ax, ty = ay;
+    ax = dx2; ay = dy2;
+    dx2 = tx; dy2 = ty;
+    rellenarAlAzar(dx2, dy2);
   }
 
   function medir() {
@@ -100,7 +125,7 @@
     oy = (H - LOGO.h * escala) / 2;
 
     // Las partículas se pintan en un búfer de píxeles (rápido) y se escalan al canvas.
-    const q = Math.min(1, Math.sqrt(2.6e6 / (W * H)));
+    const q = Math.min(1, Math.sqrt(1.3e6 / (W * H)));
     bw = Math.max(1, Math.round(W * q));
     bh = Math.max(1, Math.round(H * q));
     capa = capa || document.createElement('canvas');
@@ -122,59 +147,74 @@
     return ((255 << 24) | (d[2] << 16) | (d[1] << 8) | d[0]) >>> 0;
   }
 
-  /* ───────────── Dibujo ───────────── */
+  /* ───────────── Dibujo (t = segundos dentro del ciclo) ───────────── */
   function dibujar(t) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = color;
 
-    const aPart = (0.4 + 0.6 * suave(1.2, 3.0, t)) * (1 - suave(4.3, 4.7, t));
-    if (aPart > 0.003) {
-      const ini = AJUSTES.inicioConvergencia;
-      const dur = AJUSTES.finConvergencia - ini;
-      const esparcir = dur * 0.32;      // cuánto se escalona la salida de cada partícula
-      const mov = dur - esparcir;       // duración del viaje de cada una
-      const k = bw / W;                 // de píxeles de pantalla a píxeles del búfer
-      const vib = 0.012 * ref;          // vibración de grano (se apaga al llegar)
-      const cx0 = W / 2, cy0 = H / 2;
+    // Qué tan formado está el logo (0 sueltas → 1 formado)
+    const formado = t < T3 ? suave(T1, T2, t) : 1 - suave(T3, CICLO, t);
+    const aPart = 0.55 + 0.45 * formado;
 
-      d32.fill(0);
-      for (let i = 0; i < N; i++) {
-        const u = acotar((t - ini - retardo[i] * esparcir) / mov);
-        const s = sinusoidal(u);
-        const r = 1 - s;
-        const sx = nx0[i] * W, sy = ny0[i] * H;
-        const bx = cx0 + nbx[i] * ref, by = cy0 + nby[i] * ref;
-        const tx = ox + lx[i] * escala, ty = oy + ly[i] * escala;
-        // curva cuadrática: inicio → nube central → destino
-        let x = r * r * sx + 2 * r * s * bx + s * s * tx;
-        let y = r * r * sy + 2 * r * s * by + s * s * ty;
-        if (u > 0 && u < 1) {
-          // remolino suave alrededor del centro mientras viajan
-          const a = 0.7 * Math.sin(Math.PI * s);
-          const ca = Math.cos(a), sa = Math.sin(a);
-          const dx = x - cx0, dy = y - cy0;
-          x = cx0 + dx * ca - dy * sa;
-          y = cy0 + dx * sa + dy * ca;
-        }
-        const amp = vib * r;
-        x += Math.sin(t * frec[i] + fase[i]) * amp;
-        y += Math.cos(t * frec[i] * 0.83 + fase[i] * 1.9) * amp;
+    const espJ = AJUSTES.juntar * 0.32, movJ = AJUSTES.juntar - espJ;
+    const espD = AJUSTES.deshacer * 0.32, movD = AJUSTES.deshacer - espD;
+    const k = bw / W;              // de píxeles de pantalla a píxeles del búfer
+    const vib = 0.012 * ref;       // vibración de grano
+    const cx0 = W / 2, cy0 = H / 2;
+    const deshaciendo = t >= T3;
 
-        const px = (x * k) | 0, py = (y * k) | 0;
-        if (px < 0 || py < 0 || px >= bw - 1 || py >= bh - 1) continue;
-        const p = py * bw + px;
-        d32[p] = colorPx;
-        if (i >= nPeq) { d32[p + 1] = colorPx; d32[p + bw] = colorPx; d32[p + bw + 1] = colorPx; } // grano grande: 2×2
+    d32.fill(0);
+    for (let i = 0; i < N; i++) {
+      let u, s, r, x, y, amp, giro;
+      const tx = ox + lx[i] * escala, ty = oy + ly[i] * escala;
+      const bx = cx0 + nbx[i] * ref, by = cy0 + nby[i] * ref;
+
+      if (!deshaciendo) {
+        // dispersas → nube central → logo
+        u = acotar((t - T1 - retardo[i] * espJ) / movJ);
+        s = sinusoidal(u); r = 1 - s;
+        const sx = ax[i] * W, sy = ay[i] * H;
+        x = r * r * sx + 2 * r * s * bx + s * s * tx;
+        y = r * r * sy + 2 * r * s * by + s * s * ty;
+        giro = 0.7;
+        amp = vib * Math.max(r, 0.05);
+      } else {
+        // logo → nube central → nuevas posiciones dispersas
+        u = acotar((t - T3 - (1 - retardo[i]) * espD) / movD);
+        s = sinusoidal(u); r = 1 - s;
+        const ex = dx2[i] * W, ey = dy2[i] * H;
+        x = r * r * tx + 2 * r * s * bx + s * s * ex;
+        y = r * r * ty + 2 * r * s * by + s * s * ey;
+        giro = -0.7;
+        amp = vib * Math.max(s, 0.05);
       }
-      capaCtx.putImageData(img, 0, 0);
-      ctx.globalAlpha = aPart;
-      ctx.drawImage(capa, 0, 0, W, H);
-    }
 
-    const aSolido = suave(3.8, 4.4, t);
-    if (aSolido > 0) {
+      if (u > 0 && u < 1) {
+        // remolino suave alrededor del centro mientras viajan
+        const a = giro * Math.sin(Math.PI * s);
+        const ca = Math.cos(a), sa = Math.sin(a);
+        const ddx = x - cx0, ddy = y - cy0;
+        x = cx0 + ddx * ca - ddy * sa;
+        y = cy0 + ddx * sa + ddy * ca;
+      }
+      x += Math.sin(t * frec[i] + fase[i]) * amp;
+      y += Math.cos(t * frec[i] * 0.83 + fase[i] * 1.9) * amp;
+
+      const px = (x * k) | 0, py = (y * k) | 0;
+      if (px < 0 || py < 0 || px >= bw - 1 || py >= bh - 1) continue;
+      const p = py * bw + px;
+      d32[p] = colorPx;
+      if (i >= nPeq) { d32[p + 1] = colorPx; d32[p + bw] = colorPx; d32[p + bw + 1] = colorPx; } // grano grande: 2×2
+    }
+    capaCtx.putImageData(img, 0, 0);
+    ctx.globalAlpha = aPart;
+    ctx.drawImage(capa, 0, 0, W, H);
+
+    // Relleno sólido suave mientras el logo está formado
+    const aSolido = AJUSTES.rellenoLogo * suave(T2 - 1, T2 + 0.8, t) * (1 - suave(T3 - 0.6, T3 + 0.6, t));
+    if (aSolido > 0.003) {
       ctx.globalAlpha = aSolido;
       ctx.save();
       ctx.translate(ox, oy);
@@ -186,21 +226,20 @@
   }
 
   function cuadro(ahora) {
-    const t = (ahora - t0) / 1000;
-    if (t >= AJUSTES.finConvergencia + 0.4) {
-      terminada = true;
-      raf = 0;
-      dibujar(FINAL); // logo sólido, y se detiene el bucle para no gastar CPU
-      return;
-    }
-    dibujar(t);
     raf = requestAnimationFrame(cuadro);
+    if (ahora - ultimoCuadro < 1000 / AJUSTES.fps - 2) return; // limita los cuadros por segundo
+    ultimoCuadro = ahora;
+
+    const T = (ahora - t0) / 1000;
+    const n = Math.floor(T / CICLO);
+    if (n !== cicloActual) { cicloActual = n; nuevoCiclo(); }
+    dibujar(T - n * CICLO);
   }
 
   function reproducir() {
     cancelAnimationFrame(raf);
-    terminada = false;
-    t0 = performance.now();
+    t0 = performance.now() - AJUSTES.arranque * 1000;
+    cicloActual = 0;
     raf = requestAnimationFrame(cuadro);
   }
 
@@ -212,8 +251,10 @@
       canvas.id = 'logo-particulas';
       document.body.appendChild(canvas);
     }
-    canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', 'Logo de alas doradas que se forma a partir de partículas');
+    if (canvas.getAttribute('aria-hidden') !== 'true') {
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', 'Logo de alas doradas que se forma a partir de partículas');
+    }
     ctx = canvas.getContext('2d');
     color = getComputedStyle(canvas).getPropertyValue('--color-particula').trim() || color;
     colorPx = colorAEntero(color);
@@ -223,16 +264,12 @@
 
     window.addEventListener('resize', () => {
       medir();
-      if (terminada) dibujar(FINAL);
+      if (sinMovimiento) dibujar(T2 + 1);
     });
     if (AJUSTES.reiniciarConClic) canvas.addEventListener('click', reproducir);
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      terminada = true;
-      dibujar(FINAL); // sin animación: se muestra directamente el logo
-    } else {
-      reproducir();
-    }
+    if (sinMovimiento) dibujar(T2 + 1); // sin animación: se muestra el logo formado y quieto
+    else reproducir();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);

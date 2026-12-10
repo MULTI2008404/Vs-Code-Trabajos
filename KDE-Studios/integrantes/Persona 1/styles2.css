@@ -438,3 +438,23 @@ kbd {
   .hud-info { flex-direction: column; align-items: flex-end; }
   .selected-name { bottom: 60px; }
 }
+/* ---------------- Regreso a la página y aviso en celulares ---------------- */
+a.px-btn { display: inline-block; text-decoration: none; }
+.px-btn-volver { background: linear-gradient(#4b3a8f, #33266a); }
+.aviso-tactil { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .aviso-tactil {
+    display: block;
+    padding: 8px 10px;
+    color: var(--gold) !important;
+    background: rgba(242, 193, 78, 0.1);
+    box-shadow: 0 0 0 2px #5a4112;
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .site-header { justify-content: center; text-align: center; }
+  .toolbar { justify-content: center; }
+  .px-btn { font-size: 12px; padding: 8px 10px; }
+  :root { --game-height: 62vh; }
+}
