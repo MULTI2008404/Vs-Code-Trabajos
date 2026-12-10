@@ -1,21 +1,31 @@
-canvas {
-    display: block;
-    max-width: 100%;
-    height: auto;
+body {
+    margin: 0;
+    background: #111827;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-        body {
-            margin: 0;
-            background: #111827;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
 
-        canvas {
-            background: #020617;
-            border: 2px solid #38bdf8;
-            border-radius: 15px;
-            max-width: 95%;
-            height: auto;
-        }
+canvas {
+    background: #020617;
+    border: 2px solid #38bdf8;
+    border-radius: 15px;
+    max-width: 95%;
+    height: auto;
+    cursor: pointer;
+}
+
+.marcador {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.marcador b {
+    color: #e2e8f0;
+    font-variant-numeric: tabular-nums;
+}

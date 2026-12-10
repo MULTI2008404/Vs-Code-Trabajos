@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Wilds — Aventura de supervivencia 2D</title>
+  <meta name="description" content="Pixel Wilds: videojuego 2D de supervivencia, exploración y construcción hecho con HTML5, CSS3 y JavaScript puro.">
+  <link rel="stylesheet" href="styles2.css">
+</head>
+<body>
+  <!-- ===================== ENCABEZADO ===================== -->
+  <header class="site-header">
+    <div class="brand">
+      <canvas id="logo-icon" width="16" height="16" aria-hidden="true"></canvas>
+      <div>
+        <h1>Pixel Wilds</h1>
+        <p class="tagline">Explora, excava, construye y sobrevive en un mundo de bloques</p>
+      </div>
+    </div>
+    <nav class="toolbar" aria-label="Controles de la partida">
+      <button id="btn-fullscreen" class="px-btn" type="button" title="Pantalla completa (F11)">⛶ Pantalla completa</button>
+      <button id="btn-pause" class="px-btn" type="button" title="Pausar (P)">❚❚ Pausa</button>
+      <button id="btn-restart" class="px-btn" type="button" title="Reiniciar partida">↻ Reiniciar</button>
+      <button id="btn-sound" class="px-btn" type="button" title="Sonido">♪ Sonido: Sí</button>
+    </nav>
+  </header>
+
+  <!-- ===================== CONTENEDOR DEL JUEGO ===================== -->
+  <main>
+    <section id="game-container" class="game-container" tabindex="0" aria-label="Pixel Wilds">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- HUD superior izquierdo: vida -->
+      <div id="hud-health" class="hud hud-health">
+        <div class="hud-label">Vida</div>
+        <div class="health-bar"><div id="health-fill" class="health-fill"></div><span id="health-text">100 / 100</span></div>
+      </div>
+
+      <!-- HUD superior: día/noche, monedas, enemigos -->
+      <div id="hud-info" class="hud hud-info">
+        <div class="info-chip"><canvas id="ico-daynight" width="16" height="16"></canvas><span id="daynight-text">Día 1 · Mañana</span></div>
+        <div class="info-chip"><canvas id="ico-coins" width="16" height="16"></canvas><span id="coins-text">0</span></div>
+        <div class="info-chip"><canvas id="ico-kills" width="16" height="16"></canvas><span id="kills-text">0</span></div>
+      </div>
+
+      <!-- Barra de vida del minijefe -->
+      <div id="boss-bar" class="hud boss-bar hidden">
+        <div class="boss-name">Guardián de las profundidades</div>
+        <div class="boss-track"><div id="boss-fill" class="boss-fill"></div></div>
+      </div>
+
+      <!-- Nombre del objeto seleccionado + barra rápida -->
+      <div id="selected-name" class="selected-name"></div>
+      <div id="hotbar" class="hotbar"></div>
+
+      <!-- Mensajes breves -->
+      <div id="message" class="game-message"></div>
+
+      <!-- Notificaciones de logros -->
+      <div id="toasts" class="toasts"></div>
+
+      <!-- Paneles -->
+      <div id="panel-inventory" class="panel hidden">
+        <div class="panel-title">Inventario <span class="panel-key">[E]</span></div>
+        <div id="inventory-grid" class="slot-grid"></div>
+        <div class="panel-hint">Clic: coger / soltar · Arrastrar: mover · Clic derecho: dividir pila · Suelta fuera del panel para tirar</div>
+      </div>
+
+      <div id="panel-chest" class="panel hidden">
+        <div class="panel-title">Cofre <span class="panel-key">[F]</span></div>
+        <div id="chest-grid" class="slot-grid"></div>
+        <div class="panel-subtitle">Tu inventario</div>
+        <div id="chest-inv-grid" class="slot-grid"></div>
+        <div class="panel-hint">Mayús + clic: mover rápidamente entre cofre e inventario</div>
+      </div>
+
+      <div id="panel-crafting" class="panel panel-wide hidden">
+        <div class="panel-title">Fabricación <span class="panel-key">[C]</span></div>
+        <div id="crafting-station" class="panel-subtitle"></div>
+        <div id="crafting-list" class="crafting-list"></div>
+      </div>
+
+      <div id="panel-achievements" class="panel panel-wide hidden">
+        <div class="panel-title">Logros <span class="panel-key">[L]</span></div>
+        <div id="achievements-ingame" class="achievements-list"></div>
+      </div>
+
+      <!-- Objeto sujeto por el cursor y tooltip -->
+      <div id="held-item" class="held-item hidden"></div>
+      <div id="tooltip" class="tooltip hidden"></div>
+
+      <!-- Pantalla de inicio -->
+      <div id="screen-start" class="overlay">
+        <div class="overlay-box">
+          <canvas id="title-art" width="64" height="40"></canvas>
+          <h2>Pixel Wilds</h2>
+          <p>Un mundo salvaje generado solo para ti.</p>
+          <div class="overlay-buttons">
+            <button id="btn-continue" class="px-btn px-btn-primary hidden" type="button">Continuar partida</button>
+            <button id="btn-new" class="px-btn px-btn-primary" type="button">Nueva partida</button>
+            <button id="btn-delete-start" class="px-btn px-btn-danger hidden" type="button">Borrar progreso</button>
+          </div>
+          <p id="save-info" class="save-info"></p>
+        </div>
+      </div>
+
+      <!-- Menú de pausa -->
+      <div id="screen-pause" class="overlay hidden">
+        <div class="overlay-box">
+          <h2>Pausa</h2>
+          <div class="overlay-buttons">
+            <button id="btn-resume" class="px-btn px-btn-primary" type="button">Continuar</button>
+            <button id="btn-save" class="px-btn" type="button">Guardar ahora</button>
+            <button id="btn-new-pause" class="px-btn" type="button">Nueva partida</button>
+            <button id="btn-delete-pause" class="px-btn px-btn-danger" type="button">Borrar progreso</button>
+          </div>
+          <p class="save-info">La partida se guarda automáticamente.</p>
+        </div>
+      </div>
+
+      <!-- Pantalla de muerte -->
+      <div id="screen-death" class="overlay overlay-death hidden">
+        <div class="overlay-box">
+          <h2>Has caído</h2>
+          <p id="death-cause">El mundo salvaje no perdona.</p>
+          <div class="overlay-buttons">
+            <button id="btn-respawn" class="px-btn px-btn-primary" type="button">Reaparecer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diálogo de confirmación -->
+      <div id="screen-confirm" class="overlay hidden">
+        <div class="overlay-box">
+          <h2 id="confirm-title">¿Seguro?</h2>
+          <p id="confirm-text"></p>
+          <div class="overlay-buttons">
+            <button id="btn-confirm-yes" class="px-btn px-btn-danger" type="button">Sí</button>
+            <button id="btn-confirm-no" class="px-btn" type="button">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTROLES ===================== -->
+    <section class="info-section">
+      <h2 class="section-title">Controles</h2>
+      <div class="controls-grid">
+        <div class="control"><kbd>A</kbd><kbd>←</kbd><span>Caminar a la izquierda</span></div>
+        <div class="control"><kbd>D</kbd><kbd>→</kbd><span>Caminar a la derecha</span></div>
+        <div class="control"><kbd>Espacio</kbd><kbd>W</kbd><span>Saltar</span></div>
+        <div class="control"><kbd>Clic izq.</kbd><span>Atacar, picar bloques, usar herramientas y comer</span></div>
+        <div class="control"><kbd>Clic der.</kbd><span>Colocar bloques, abrir cofres y mesas</span></div>
+        <div class="control"><kbd>E</kbd><span>Inventario</span></div>
+        <div class="control"><kbd>C</kbd><span>Fabricación</span></div>
+        <div class="control"><kbd>F</kbd><span>Abrir el cofre cercano</span></div>
+        <div class="control"><kbd>L</kbd><span>Logros</span></div>
+        <div class="control"><kbd>1</kbd>–<kbd>9</kbd><span>Barra rápida</span></div>
+        <div class="control"><kbd>Rueda</kbd><span>Cambiar objeto</span></div>
+        <div class="control"><kbd>P</kbd><span>Pausa</span></div>
+        <div class="control"><kbd>F11</kbd><span>Pantalla completa</span></div>
+        <div class="control"><kbd>Esc</kbd><span>Cerrar menús / salir de pantalla completa</span></div>
+      </div>
+      <p class="tips">Consejo: los minerales de oro necesitan un pico de piedra y los diamantes un pico de hierro. Las recetas de hierro, oro y arco requieren estar cerca de una mesa de fabricación. En lo más profundo del mundo duerme un guardián…</p>
+    </section>
+
+    <!-- ===================== LOGROS ===================== -->
+    <section class="info-section">
+      <h2 class="section-title">Logros desbloqueados <span id="achievements-count" class="badge">0 / 14</span></h2>
+      <div id="achievements-page" class="achievements-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">Pixel Wilds · HTML5 + CSS3 + JavaScript puro · Sin librerías ni imágenes externas</footer>
+
+  <script src="script2.js"></script>
+</body>
+</html>

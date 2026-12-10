@@ -1,0 +1,22 @@
+/* Logo de partículas — estilos (pantalla en negro + canvas a pantalla completa) */
+:root {
+  --fondo: #000;                 /* pantalla en negro */
+  --color-particula: #fdb500;    /* dorado del logo; el JS lee este valor */
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--fondo);
+  overflow: hidden;
+}
+
+#logo-particulas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: var(--fondo);
+}
