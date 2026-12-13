@@ -6,9 +6,11 @@
 <meta name="theme-color" content="#0b0820">
 <title>Keny López | KDE Studios</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="arena.css">
 <script src="../../script.js" defer></script>
 <script src="script.js" defer></script>
 <script src="particulas.js" defer></script>
+<script src="arena.js" defer></script>
 </head>
 <body class="personal">
 
@@ -53,6 +55,7 @@
       <a href="#multimedia">Multimedia</a>
       <a href="#herramientas">Herramientas</a>
       <a href="#pasion">Pasión</a>
+      <a href="#arena">Arena</a>
       <a href="#contacto">Contacto</a>
       <a href="../../index.html" class="kp-nav-equipo">Volver al equipo</a>
     </nav>
@@ -270,6 +273,112 @@
           <a class="kp-btn kp-btn-borde" href="audio.html" target="_blank" rel="noopener">Abrir experiencia</a>
         </div>
       </article>
+    </div>
+  </section>
+
+  <!-- ============ DIBUJA CON ARENA ============ -->
+  <section id="arena" class="kp-seccion">
+    <div class="kp-titulo-seccion">
+      <p class="kp-etiqueta">Creative motion</p>
+      <h2>Dibuja con arena</h2>
+    </div>
+
+    <div class="arena">
+      <div class="arena-lienzo">
+        <canvas id="arena-lienzo" tabindex="0" role="img" aria-label="Lienzo en el espacio exterior para dibujar con arena. Mantén presionado para verter; con el teclado usa las flechas y la barra espaciadora."></canvas>
+        <p class="arena-pista" id="arena-pista">Mantén presionado para verter arena · clic derecho para recogerla</p>
+      </div>
+
+      <aside class="arena-panel" aria-label="Controles de arena">
+        <div class="arena-cabeza">
+          <button type="button" class="arena-envase" id="arena-envase" aria-label="Agitar el envase: lluvia de arena">
+            <svg viewBox="0 0 120 170" aria-hidden="true">
+              <defs>
+                <linearGradient id="arena-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f7d58a"/>
+                  <stop offset=".5" stop-color="#f4c35a"/>
+                  <stop offset="1" stop-color="#c98f2a"/>
+                </linearGradient>
+                <linearGradient id="arena-vidrio" x1="0" x2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".2"/>
+                  <stop offset=".5" stop-color="#fff" stop-opacity=".03"/>
+                  <stop offset="1" stop-color="#fff" stop-opacity=".14"/>
+                </linearGradient>
+                <pattern id="arena-grano" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <circle cx="1.5" cy="1.5" r=".9" fill="#fff" opacity=".35"/>
+                  <circle cx="4.5" cy="4" r=".8" fill="#000" opacity=".22"/>
+                </pattern>
+                <clipPath id="arena-clip">
+                  <path d="M42 24H78V34C78 42 100 46 100 64V140Q100 158 82 158H38Q20 158 20 140V64C20 46 42 42 42 34Z"/>
+                </clipPath>
+              </defs>
+              <g class="arena-tapa">
+                <rect x="44" y="6" width="32" height="18" rx="4" fill="#b07a45"/>
+                <rect x="44" y="6" width="32" height="6" rx="3" fill="#d29a5e"/>
+              </g>
+              <path d="M42 24H78V34C78 42 100 46 100 64V140Q100 158 82 158H38Q20 158 20 140V64C20 46 42 42 42 34Z" fill="url(#arena-vidrio)"/>
+              <g clip-path="url(#arena-clip)">
+                <g id="arena-relleno" style="transform: translateY(44px)">
+                  <rect x="0" y="0" width="120" height="170" fill="url(#arena-grad)"/>
+                  <rect x="0" y="0" width="120" height="170" fill="url(#arena-grano)"/>
+                  <ellipse cx="60" cy="0" rx="60" ry="4" fill="#fff" opacity=".3"/>
+                </g>
+              </g>
+              <path d="M42 24H78V34C78 42 100 46 100 64V140Q100 158 82 158H38Q20 158 20 140V64C20 46 42 42 42 34Z" fill="none" stroke="#ecebff" stroke-opacity=".8" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M31 72V128" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div>
+            <h3>Envase de arena</h3>
+            <p><strong id="arena-nivel">100 %</strong><br>de arena guardada</p>
+            <p>Haz clic en el envase para una lluvia de arena.</p>
+          </div>
+        </div>
+
+        <div class="arena-grupo">
+          <span>Herramienta</span>
+          <div class="arena-modos" role="group" aria-label="Herramienta">
+            <button type="button" data-arena-modo="verter" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10"/><path d="m7 9 5 5 5-5"/><path d="M5 20h14"/></svg>
+              Verter
+            </button>
+            <button type="button" data-arena-modo="recoger" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V4"/><path d="m7 8 5-5 5 5"/><path d="M5 20h14"/></svg>
+              Recoger
+            </button>
+          </div>
+        </div>
+
+        <div class="arena-grupo">
+          <span>Color de la arena</span>
+          <div class="arena-colores" role="group" aria-label="Color de la arena">
+            <button type="button" data-arena-color="0" style="--c:#f4c35a" aria-label="Dorado" aria-pressed="true"></button>
+            <button type="button" data-arena-color="1" style="--c:#e9a067" aria-label="Duna" aria-pressed="false"></button>
+            <button type="button" data-arena-color="2" style="--c:#ff7a8a" aria-label="Coral" aria-pressed="false"></button>
+            <button type="button" data-arena-color="3" style="--c:#40e3f7" aria-label="Cian" aria-pressed="false"></button>
+            <button type="button" data-arena-color="4" style="--c:#a78bfa" aria-label="Violeta" aria-pressed="false"></button>
+            <button type="button" data-arena-color="5" class="arena-cosmica" aria-label="Cósmica (arcoíris)" aria-pressed="false"></button>
+          </div>
+        </div>
+
+        <label class="arena-grosor">
+          <span>Grosor del chorro</span>
+          <input type="range" id="arena-grosor" min="1" max="8" value="3">
+        </label>
+
+        <div class="arena-acciones">
+          <button type="button" class="arena-vaciar" id="arena-vaciar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+            Devolver todo
+          </button>
+          <button type="button" class="arena-guardar" id="arena-guardar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Guardar PNG
+          </button>
+        </div>
+
+        <p class="arena-estado" id="arena-estado" aria-live="polite"></p>
+      </aside>
     </div>
   </section>
 
