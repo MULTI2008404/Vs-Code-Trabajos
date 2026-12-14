@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Prototipo</title>
+  <link rel="stylesheet" href="game.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <canvas id="juego" aria-label="Escenario con el ave. Muévela con las flechas o WASD."></canvas>
+
+  <!-- Controles táctiles (solo se ven en celular) -->
+  <div class="controles" aria-label="Controles de movimiento">
+    <button class="btn-dir btn-arriba" data-dir="arriba" aria-label="Arriba">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+    </button>
+    <button class="btn-dir btn-izquierda" data-dir="izquierda" aria-label="Izquierda">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <button class="btn-dir btn-derecha" data-dir="derecha" aria-label="Derecha">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <button class="btn-dir btn-abajo" data-dir="abajo" aria-label="Abajo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+  </div>
+</body>
+</html>

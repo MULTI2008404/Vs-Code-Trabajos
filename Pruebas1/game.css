@@ -1,0 +1,84 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0820;
+}
+
+/* El rectángulo del juego ocupa toda la página */
+#juego {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  border: 4px solid #f2b13a;
+  background: #1d1a3a;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+/* =========================================================
+   CONTROLES TÁCTILES (solo celular / pantallas táctiles)
+   ========================================================= */
+.controles {
+  display: none;
+  position: fixed;
+  left: max(20px, env(safe-area-inset-left));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  grid-template-columns: repeat(3, 60px);
+  grid-template-rows: repeat(3, 60px);
+  grid-template-areas:
+    ".         arriba  ."
+    "izquierda .       derecha"
+    ".         abajo   .";
+  gap: 4px;
+  z-index: 10;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.btn-dir {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 2px solid rgba(242, 177, 58, 0.7);
+  border-radius: 14px;
+  background: rgba(11, 8, 32, 0.55);
+  color: #f2b13a;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .1s, transform .1s;
+}
+
+.btn-dir svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn-dir.activo {
+  background: rgba(242, 177, 58, 0.35);
+  transform: scale(0.94);
+}
+
+.btn-arriba    { grid-area: arriba; }
+.btn-izquierda { grid-area: izquierda; }
+.btn-derecha   { grid-area: derecha; }
+.btn-abajo     { grid-area: abajo; }
+
+@media (pointer: coarse), (max-width: 768px) {
+  .controles { display: grid; }
+}
