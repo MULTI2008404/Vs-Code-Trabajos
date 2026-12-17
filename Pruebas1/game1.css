@@ -1,0 +1,145 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #050814;
+  --panel: #080d1b;
+  --cyan: #67f9ef;
+  --pink: #ff4fd8;
+  --yellow: #ffe66d;
+  --text: #d7e3ff;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #111a38 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: monospace;
+  padding: 16px;
+}
+
+.shell {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 {
+  font-size: clamp(1.2rem, 4vw, 1.8rem);
+  letter-spacing: 0.2em;
+  color: var(--cyan);
+  text-shadow: 0 0 10px var(--cyan);
+}
+
+.version {
+  padding: 4px 10px;
+  border: 1px solid var(--pink);
+  border-radius: 4px;
+  color: var(--pink);
+  box-shadow: 0 0 8px var(--pink);
+  font-weight: bold;
+}
+
+.mission {
+  width: 100%;
+  font-size: 0.85rem;
+  color: var(--yellow);
+  letter-spacing: 0.08em;
+}
+
+canvas {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 2px solid var(--cyan);
+  border-radius: 6px;
+  box-shadow: 0 0 18px rgba(103, 249, 239, 0.35);
+  background: var(--panel);
+  touch-action: none;
+}
+
+.controls {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(3, 56px);
+  gap: 4px;
+}
+
+.pad {
+  font-size: 1.3rem;
+  color: var(--cyan);
+  background: rgba(103, 249, 239, 0.08);
+  border: 1px solid var(--cyan);
+  border-radius: 10px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.pad.active,
+.pad:active {
+  background: rgba(103, 249, 239, 0.3);
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+.up    { grid-column: 2; grid-row: 1; }
+.left  { grid-column: 1; grid-row: 2; }
+.right { grid-column: 3; grid-row: 2; }
+.down  { grid-column: 2; grid-row: 3; }
+
+.reset {
+  padding: 14px 22px;
+  font-family: monospace;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  color: var(--pink);
+  background: transparent;
+  border: 2px solid var(--pink);
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(255, 79, 216, 0.4);
+  cursor: pointer;
+}
+
+.reset:hover,
+.reset:active {
+  background: rgba(255, 79, 216, 0.15);
+}
+
+.hint {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+/* En pantallas grandes con ratón, el D-pad es opcional */
+@media (hover: hover) and (pointer: fine) {
+  .dpad {
+    opacity: 0.6;
+  }
+}

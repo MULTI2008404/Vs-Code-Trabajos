@@ -79,6 +79,56 @@ body {
 .btn-derecha   { grid-area: derecha; }
 .btn-abajo     { grid-area: abajo; }
 
+/* =========================================================
+   BOTÓN DE REINICIO (esquina inferior izquierda)
+   ========================================================= */
+.btn-reiniciar {
+  position: fixed;
+  left: max(20px, env(safe-area-inset-left));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 2px solid rgba(242, 177, 58, 0.7);
+  border-radius: 14px;
+  background: rgba(11, 8, 32, 0.55);
+  color: #f2b13a;
+  font: bold 14px monospace;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .1s, transform .1s;
+}
+
+.btn-reiniciar svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn-reiniciar:hover {
+  background: rgba(242, 177, 58, 0.2);
+}
+
+.btn-reiniciar:active {
+  background: rgba(242, 177, 58, 0.35);
+  transform: scale(0.94);
+}
+
 @media (pointer: coarse), (max-width: 768px) {
   .controles { display: grid; }
+
+  /* En celular, el botón se ubica justo encima de las flechas
+     (3 filas de 60 px + 2 espacios de 4 px = 188 px, más 12 px de margen) */
+  .btn-reiniciar {
+    bottom: calc(max(20px, env(safe-area-inset-bottom)) + 200px);
+  }
 }

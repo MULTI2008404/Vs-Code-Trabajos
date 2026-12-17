@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEON COURIER v0.2</title>
+  <link rel="stylesheet" href="game1.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <h1>NEON COURIER</h1>
+      <!-- Indicador de versión actualizado: v0.1 → v0.2 -->
+      <span class="version">v0.2</span>
+    </header>
+
+    <p class="mission">MISIÓN 02 · Recupera los cinco núcleos de energía</p>
+
+    <canvas id="game" width="640" height="360"></canvas>
+
+    <div class="controls">
+      <div class="dpad">
+        <button class="pad up" data-dir="up" aria-label="Arriba">▲</button>
+        <button class="pad left" data-dir="left" aria-label="Izquierda">◀</button>
+        <button class="pad right" data-dir="right" aria-label="Derecha">▶</button>
+        <button class="pad down" data-dir="down" aria-label="Abajo">▼</button>
+      </div>
+      <button id="reset" class="reset">REINICIAR</button>
+    </div>
+
+    <p class="hint">Teclado: WASD o flechas · Móvil: controles táctiles</p>
+  </main>
+
+  <script src="game1.js"></script>
+</body>
+</html>
